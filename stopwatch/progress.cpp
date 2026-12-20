@@ -1,4 +1,5 @@
 #include "stopwatch.h"
+#include <iomanip>
 
 namespace stopwatch
 {
@@ -11,7 +12,7 @@ void ProgressReport::run()
         [&]()
         {
             size_t runtime = 0;
-            while (d_progress < d_total)
+            while (d_progress < d_total && d_join_not_called)
             {
                 progformat(100.0 * d_progress / d_total,
                            runtime * d_update * 1'000'000);

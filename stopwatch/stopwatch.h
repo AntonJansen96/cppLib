@@ -146,6 +146,7 @@ class ProgressReport
     std::atomic<size_t> d_progress{0};
     Stopwatch d_timer;
     std::thread d_progress_thread;
+    bool d_join_not_called;
 
   public:
     // Construct ProgressReport object.
@@ -176,6 +177,7 @@ class ProgressReport
 inline ProgressReport::ProgressReport(size_t total)
     : d_total(total)
     , d_update(100) // default update every 100ms.
+    , d_join_not_called(true)
 {
     run();
 }
@@ -184,6 +186,7 @@ inline ProgressReport::ProgressReport(size_t total)
 inline ProgressReport::ProgressReport(size_t total, size_t update)
     : d_total(total)
     , d_update(update)
+    , d_join_not_called(true)
 {
     run();
 }
@@ -206,6 +209,8 @@ inline void ProgressReport::join()
 {
     if (d_progress_thread.joinable())
         d_progress_thread.join();
+
+    d_join_not_called = false;
 }
 
 } // namespace stopwatch
