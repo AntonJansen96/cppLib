@@ -3,7 +3,13 @@
         {
             "name": "M1",
             "includePath": [
-                "${workspaceFolder}/**"
+                "${workspaceFolder}/**",
+                "/opt/homebrew/opt/gcc/include/c++/16",
+                "/opt/homebrew/opt/gcc/include/c++/16/aarch64-apple-darwin27",
+                "/opt/homebrew/opt/gcc/include/c++/16/backward",
+                "/opt/homebrew/opt/gcc/lib/gcc/current/gcc/aarch64-apple-darwin27/16/include",
+                "/opt/homebrew/opt/gcc/lib/gcc/current/gcc/aarch64-apple-darwin27/16/include-fixed",
+                "/Library/Developer/CommandLineTools/SDKs/MacOSX27.sdk/usr/include"
             ],
             "defines": [],
             "macFrameworkPath": [
